@@ -13,8 +13,6 @@ Adds all elements within a vector together and returns a single scalar value.
 
 Calculates the integer square root ⌊√n⌋ of each unsigned integer.
 
-**Note:** 64-bit square root is only available for compilers that support GNU style inline assembly.
-
 
 ## Saturation addition
 *Function signature `_addSat`*
@@ -150,7 +148,9 @@ Multiplies corresponding elements and returns the upper bits of the double width
 ## Full multiplication
 *Function signature `_mulFull`*
 
-Multiplication either the upper or lower elements and returns their full, double width product. (e.g: i8 * i8 => i16)
+Multiplies corresponding elements and returns their full, double width product. (e.g: i8 * i8 => i16)
+
+You can only multiply half of the elements at a time (the upper or lower half based on the `Lo`/`Hi` suffix).
 
 
 ## Negation
