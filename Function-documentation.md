@@ -125,7 +125,7 @@ You should either use a compile time constant for the divisor or only calculate 
 ## Modulo by a constant
 *Function signature `_mod**P**`*
 
-Calculates the modulo (n%d) using a precomputed magic number. See the “division by a constant function”.
+Calculates the modulo (n%d) using a precomputed magic number. See the [Division by a constant guide](Division-by-a-constant-guide).
 
 
 ## Get most significant bit of each element (movemask)
