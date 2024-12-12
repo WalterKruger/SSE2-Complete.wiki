@@ -107,6 +107,9 @@ Calculates the remainder/modulo (n%d) between corresponding unsigned integer ele
 ## Division by a constant
 *Function signature `_div**P**`*
 
+*See the [Division by a constant guide](Division-by-a-constant-guide) for a more detailed description*
+
+
 Divides unsigned integers by precomputed divisor magic vector. Each numerator element can have a unique divisor, they are not required to be the same.
 
 You should either use a compile time constant for the divisor or only calculate the magic numbers once and then reuse them multiple times. Calculating the magic number is more expensive than doing the division normally. To obtain the precomputed magic vector, you need to use either one of the following functions:
