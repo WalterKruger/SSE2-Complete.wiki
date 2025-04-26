@@ -4,7 +4,7 @@ Each public function in this library will have the following signature:
 
 `_<str:operation name>_<char:type><int:bit width>x<int:elements>[str:Lo|Hi]`
 
-This list details the `_<str:operation name>` portion of that signature. Suffixed to all those is their data type and is one of the following:
+This list details the `_<str:operation name>` portion of that signature. Suffixed to all those is their data type which is one of the following:
 |  | 8-bit | 16-bit | 32-bit | 64-bit |
 | :-: | :-: | :-: | :-: | :-: |
 | **Signed int**  | `i8x16` | `i16x8` | `i32x4` | `i64x2` |
