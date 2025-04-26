@@ -1,5 +1,17 @@
 # All supported operations
 
+Each public function in this library will have the following signature:
+
+`_<str:operation name>_<char:type><int:bit width>x<int:elements>[str:Lo|Hi]`
+
+This list details the `_<str:operation name>` portion of that signature. Suffixed to all those is their data type and is one of the following:
+|  | 8-bit | 16-bit | 32-bit | 64-bit |
+| :-: | :-: | :-: | :-: | :-: |
+| **Signed int**  | `i8x16` | `i16x8` | `i32x4` | `i64x2` |
+| **Unsigned int**  | `u8x16` | `u16x8` | `u32x4` | `u64x2` |
+| **Floating point** |  |  | `f32x4` | `f64x2` |
+| **Elements/vector** | 16 | 8 | 4 | 2 |
+
 ## Sum all elements
 *Function signature `_sum`*
 
