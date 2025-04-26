@@ -17,9 +17,9 @@ To obtain this struct, you can use one of the following functions:
 
 ***
 
-### Different divisors from literals: `_getDivMagic_set`
+### Different divisors from literals: `_getDivMagic_set`/`setr`
 
-Individually sets all divisors using multiple scalar values. This is designed to be used with **literal constants only** and should compile down to a constant. This uses the same ordering as the `_mm_set_` Intel Intrinsics functions, which sets from most significant element first (reverse order than setting then loading from an array). 
+Individually sets all divisors using multiple scalar values. This is designed to be used with **literal constants only** and should compile down to a constant. This uses the same ordering as the `_mm_set_` Intel Intrinsics functions, which sets from most significant element first (reverse order than setting then loading from an array). The `_getDivMagic_setr` works in reverse of that order (like `_mm_setr_`).
 
 Equivalent to: `_div_u32x4(numerator, _mm_set_epi32(div4th, div3rd, div2nd, div1st))`
 
@@ -47,6 +47,46 @@ Equivalent to: `_div_u32x4(numerator, divisor)`
 | `sseCom_divMagic_u8`  | Unsigned 8-bit int  | 32 bytes |
 | `sseCom_divMagic_u16` | Unsigned 16-bit int | 32 bytes |
 | `sseCom_divMagic_u32` | Unsigned 32-bit int | 64 bytes |
+
+
+# Perf: Divide vector by variable scalar
+
+This covers the cases where you want to divide all elements within a vector by the same scalar value that is not known ahead of time/reused. The benchmark measures the time taken for the following idioms to calculate 500 million results at `-O2`:
+
+Normal: `_div(numerator, _mm_set1(divisor))`
+
+Magic: `_divP(numerator, _getDivMagic_set1(divisor))`
+
+<details><summary>Unsigned 8-bit division</summary>
+
+|  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
+| - | - | - | - | - | - |
+| Normal         | 1.64 | 2.06 | 13.01 | 4.06 | 5.45 |
+| Magic          | 0.69 | 0.71 | 4.88 | 1.68 | 1.14 |
+| Relative diff. | +1.38 | +1.90 | +1.67 | +1.42 | +3.78 |
+</details>
+
+<details><summary>Unsigned 16-bit division</summary>
+
+|  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
+| - | - | - | - | - | - |
+| Normal         | 0.70 | 0.82 | 7.18 | 1.99 | 2.67 |
+| Magic          | 0.80 | 0.81 | 5.16 | 2.38 | 2.36 |
+| Relative diff. | -0.13 | +0.01 | +0.39 | -0.16 | +0.13 |
+</details>
+
+<details><summary>Unsigned 32-bit division</summary>
+Note: Values for "normal" are adjusted from data which used an outdated version.
+
+|  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
+| - | - | - | - | - | - |
+| Normal         | 0.94 | 1.06 | 6.57 | 3.18 | 3.52 |
+| Magic          | 1.12 | 0.93 | 7.01 | 4.44 | 3.66 |
+| Relative diff. | -0.16 | +0.14 | -0.06 | -0.28 | -0.04 |
+</details>
+
+
+
 
 # Credits
 Based on technique by Daniel Lemire, Owen Kaser, and Nathan Kurz from the paper "*Faster Remainder by Direct Computation: Applications to Compilers and Software Libraries*"  [arXiv:1902.01961](https://arxiv.org/abs/1902.01961)
