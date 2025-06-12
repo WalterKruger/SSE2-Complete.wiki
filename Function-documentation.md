@@ -193,8 +193,17 @@ Shift all integer elements left or right by the amount specified by the immediat
 
 Shift all integer elements right by the amount specified by the immediate value, well shifting in their sign bit.
 
+## Variable logical shift
+*Function signature `_shift[L|R]var`*
+
+Shift each integer element left/right individually by the amount specified by the corresponding element, well shifting in zeros. If the shift amount is greater than the element's width, the amount is modulo the element size. (e.g: `i8 << 10` = `i8 << 2`)
 
 ## Shuffle Low & High
 *Function signature `_shuffleLoHi `*
 
-Using a bit mask, select elements from the first vector to be the result’s lower elements and use another mask to select the second vector to be the result’s upper elements. You can use the provided macro `_MM_SHUFHALF(idx1, idx0)` as the mask input to use index notation instead.
+Using a bit mask known at compile time, select elements from the first vector to be the result’s lower elements and use another mask to select the second vector to be the result’s upper elements. You can use the provided macro `_MM_SHUFHALF(idx1, idx0)` as the mask input to use index notation instead.
+
+## Variable shuffle
+*Function signature `_shuffleVar`*
+
+Shuffle elements by using the corresponding variable elements as indexes. There is no special behavior for the index's the upper bits; they are simplify ignored.
