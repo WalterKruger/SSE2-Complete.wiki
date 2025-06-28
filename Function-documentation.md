@@ -206,4 +206,4 @@ Using a bit mask known at compile time, select elements from the first vector to
 ## Variable shuffle
 *Function signature `_shuffleVar`*
 
-Shuffle elements by using the corresponding variable elements as indexes. There is no special behavior for the index's the upper bits; they are simplify ignored.
+Shuffle elements by using the corresponding variable elements as indexes. The indexes are the same width as the elements being shifted, with only the bits that are in range being considered. There is **no** special behavior for the most significant bit (unlike `_mm_shuffle_epi8`).
