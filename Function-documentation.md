@@ -129,9 +129,9 @@ You should either use a compile time constant for the divisor or only calculate 
 - `_getDivMagic _set`: Manually set each individual divisor based on scalar values. Sets the most significant element first to least significant. **Only use this for compile time constants!**
 - `_getDivMagic _set1`: Set all divisors to be a single scalar value. It shouldn’t be that bad to use a runtime value.
 
-**Note:** This should be substantially faster than the regular division function if your divisors are known ahead of time or are reused multiple times. Keep in mind calculating the magic numbers is more expensive than doing regular division.
+**Note:** This should be substantially faster than the regular division function if your divisors are known ahead of time or are reused multiple times. Keep in mind calculating the magic numbers might be more expensive than doing regular division.
 
-**The divisors must be greater than 1!**
+The 8 and 32-bit methods **only work with divisors greater than 1!** Well the 16-bit `_divP_u16x8` works with only non-zero value.
 
 
 ## Modulo by a constant
