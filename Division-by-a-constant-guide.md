@@ -9,11 +9,15 @@ Only unsigned 8, 16, and 32 bit integers are supported so far.
 # Calculating the precomputed divisor(s)
 The `_divP` and `_modP` functions expect a `sseCom_divMagic` struct input for the divisor, which is precomputed “magic” constant that is calculated based on the divisors (both use the same constants).
 
-Keep in mind that **calculating the magic numbers tends to be slower than doing the divisor directly**, so this should only be used for divisors known at compile time or when you are dividing multiple vectors using the same divisors. However, doing `_divP(numerator, _getDivMagic_set1(divisor))` might be faster on some CPUs than `_div(numerator, _mm_set1(divisor))` when using a variable scalar divisor.
+Keep in mind that **calculating the magic numbers tends to be slower than doing the divisor directly**, so this should only be used for divisors known at compile time or when you are dividing multiple vectors using the same divisors. However, doing `_divP(numerator, _getDivMagic_set1(divisor))` might be faster on some CPUs than `_div(numerator, _mm_set1(divisor))` when using a variable scalar divisor. To obtain this struct, you can use one of the functions in the following sub-sections.
 
-**Note: Only works with divisors greater than 1.**
+**Note: The 8 and 32-bit methods only works with divisors greater than 1.** The 16-bit `divP` and `modP` work with any non-zero divisors.
 
-To obtain this struct, you can use one of the following functions:
+### The 16-bit exception
+
+The 16-bit methods use a different algorithm in which the precompution is much cheaper. In fact, it only needs to do a single variable 16-bit division (A call to `_div_u16x8`).
+
+This means that even when the divisors are variable and only used once, the precomputed methods may outperform the regular ones when the divisors are known/calculated before the numerators are. Note that they need to perform the "magic multiplication" in addition to doing a regular division, so that gap has to be large enough to compensate for the extra work.
 
 ***
 
@@ -67,12 +71,13 @@ Magic: `_divP(numerator, _getDivMagic_set1(divisor))`
 </details>
 
 <details><summary>Unsigned 16-bit division</summary>
+Note: Values for "normal" are adjusted from data which used an outdated version.
 
 |  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
 | - | - | - | - | - | - |
 | Normal         | 0.70 | 0.82 | 7.18 | 1.99 | 2.67 |
-| Magic          | 0.80 | 0.81 | 5.16 | 2.38 | 2.36 |
-| Relative diff. | -0.13 | +0.01 | +0.39 | -0.16 | +0.13 |
+| Magic          | 0.80 | 0.74 | 5.16 | 1.82 | 2.36 |
+| Relative diff. | -0.13 | +0.09 | +0.39 | +0.09 | +0.13 |
 </details>
 
 <details><summary>Unsigned 32-bit division</summary>
