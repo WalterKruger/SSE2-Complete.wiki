@@ -131,7 +131,7 @@ You should either use a compile time constant for the divisor or only calculate 
 
 **Note:** This should be substantially faster than the regular division function if your divisors are known ahead of time or are reused multiple times. Keep in mind calculating the magic numbers might be more expensive than doing regular division.
 
-The 8 and 32-bit methods **only work with divisors greater than 1!** Well the 16-bit `_divP_u16x8` works with only non-zero value.
+The 8 and 32-bit methods **only work with divisors greater than 1!** Well the 16 & 64-bit functions works with only non-zero value.
 
 
 ## Modulo by a constant
