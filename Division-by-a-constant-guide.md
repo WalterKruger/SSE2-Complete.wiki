@@ -4,20 +4,12 @@ Division is one of the most expensive arithmetic operations a CPU can perform. H
 
 This library includes this optimization for both division and modulo through the `_divP` and `_modP` functions. Notably, our method allows each element to be divided by different divisors unlike other implementations, which divide all elements by the same scalar value.
 
-Only unsigned 8, 16, and 32 bit integers are supported so far.
-
 # Calculating the precomputed divisor(s)
 The `_divP` and `_modP` functions expect a `sseCom_divMagic` struct input for the divisor, which is precomputed “magic” constant that is calculated based on the divisors (both use the same constants).
 
-Keep in mind that **calculating the magic numbers tends to be slower than doing the divisor directly**, so this should only be used for divisors known at compile time or when you are dividing multiple vectors using the same divisors. However, doing `_divP(numerator, _getDivMagic_set1(divisor))` might be faster on some CPUs than `_div(numerator, _mm_set1(divisor))` when using a variable scalar divisor. To obtain this struct, you can use one of the functions in the following sub-sections.
+Keep in mind that **calculating the magic numbers may be slower than doing the divisor directly**, so they are most beneficial with divisors known at compile time or when you are dividing multiple vectors using the same divisor(s). The 32-bit precomputation is the only width that substantially more expensive to calculate, however all methods still have the additional overhead of the "magic multiplication" which actually performs the division. For other widths the precomputed methods may perform better even when the divisors are variable and can only be used once if there is a significant gap between when the divisors and numerators are known.
 
-**Note: The 8 and 32-bit methods only works with divisors greater than 1.** The 16-bit `divP` and `modP` work with any non-zero divisors.
-
-### The 16-bit exception
-
-The 16-bit methods use a different algorithm in which the precompution is much cheaper. In fact, it only needs to do a single variable 16-bit division (A call to `_div_u16x8`).
-
-This means that even when the divisors are variable and only used once, the precomputed methods may outperform the regular ones when the divisors are known/calculated before the numerators are. Note that they need to perform the "magic multiplication" in addition to doing a regular division, so that gap has to be large enough to compensate for the extra work.
+**Note: The 8 and 32-bit methods only works with divisors greater than 1.** Well the 16 & 64-bit `divP` and `modP` methods work with any non-zero divisors.
 
 ***
 
@@ -51,6 +43,7 @@ Equivalent to: `_div_u32x4(numerator, divisor)`
 | `sseCom_divMagic_u8`  | Unsigned 8-bit int  | 32 bytes |
 | `sseCom_divMagic_u16` | Unsigned 16-bit int | 32 bytes |
 | `sseCom_divMagic_u32` | Unsigned 32-bit int | 64 bytes |
+| `sseCom_divMagic_u64` | Unsigned 64-bit int | 32 bytes |
 
 
 # Perf: Divide vector by variable scalar
@@ -71,13 +64,12 @@ Magic: `_divP(numerator, _getDivMagic_set1(divisor))`
 </details>
 
 <details><summary>Unsigned 16-bit division</summary>
-Note: Values for "normal" are adjusted from data which used an outdated version.
 
 |  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
 | - | - | - | - | - | - |
 | Normal         | 0.70 | 0.82 | 7.18 | 1.99 | 2.67 |
-| Magic          | 0.80 | 0.74 | 5.16 | 1.82 | 2.36 |
-| Relative diff. | -0.13 | +0.09 | +0.39 | +0.09 | +0.13 |
+| Magic          | # | # | 5.16 | 1.82 | # |
+| Relative diff. | # | # | +0.39 | +0.09 | # |
 </details>
 
 <details><summary>Unsigned 32-bit division</summary>
@@ -91,9 +83,11 @@ Note: Values for "normal" are adjusted from data which used an outdated version.
 </details>
 
 
+*TODO: Benchmark 64-bit division*
+
 
 
 # Credits
 Based on technique by Daniel Lemire, Owen Kaser, and Nathan Kurz from the paper "*Faster Remainder by Direct Computation: Applications to Compilers and Software Libraries*"  [arXiv:1902.01961](https://arxiv.org/abs/1902.01961)
 
-Also, see [libdiv](https://github.com/ridiculousfish/libdivide/) if you only need to divide by a vector scalar value. It may be a bit faster than our method, but is slower to calculate the magic constant.
+Also, see [libdiv](https://github.com/ridiculousfish/libdivide/) if you only need to divide by a vector scalar value. It may be faster than our methods, but much slower to calculate the magic constants.
