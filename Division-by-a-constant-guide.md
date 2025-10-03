@@ -68,8 +68,8 @@ Magic: `_divP(numerator, _getDivMagic_set1(divisor))`
 |  | Raptor Lake | Zen3 | Goldmont Plus | Haswell | Ader Lake-N |
 | - | - | - | - | - | - |
 | Normal         | 0.70 | 0.82 | 7.18 | 1.99 | 2.67 |
-| Magic          | # | # | 5.16 | 1.82 | # |
-| Relative diff. | # | # | +0.39 | +0.09 | # |
+| Magic          | # | # | 5.16 | 1.82 | 2.32 |
+| Relative diff. | # | # | +0.39 | +0.09 | +0.15 |
 </details>
 
 <details><summary>Unsigned 32-bit division</summary>
@@ -82,9 +82,15 @@ Note: Values for "normal" are adjusted from data which used an outdated version.
 | Relative diff. | -0.16 | +0.14 | -0.06 | -0.28 | -0.04 |
 </details>
 
+<details><summary>Unsigned 64-bit division</summary>
+Note: Values for "normal" are adjusted from data which used an outdated version.
 
-*TODO: Benchmark 64-bit division*
-
+|  | Raptor Lake | Zen4 | Goldmont Plus | Haswell | Ader Lake-N |
+| - | - | - | - | - | - |
+| Normal         | # | 1.48 | # | 6.55 | 1.69 |
+| Magic          | # | 0.74 | # | 3.90 | 1.42 |
+| Relative diff. | # | +1.00 | # | +0.68 | +0.19 |
+</details>
 
 
 # Credits
