@@ -1,5 +1,3 @@
-Welcome to the SSE2-Complete wiki! I plan on expanding this later.
+Welcome to the SSE2-Complete wiki! Our documentation is stored within the repository directly.
 
-[Here is a link to the documentation about all supported operations](Function-documentation)
-
-[Here is a link to the documentation about using the division by a constant functions](Division-by-a-constant-guide)
+[Here is a link to the documentation about all supported operations](docs/operations_overview.md)
